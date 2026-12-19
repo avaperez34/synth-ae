@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C1322"/>
+      <stop offset="100%" stop-color="#1D2B48"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="48" y="48" width="1104" height="534" rx="20" fill="none" stroke="#06B6D4" stroke-opacity=".55" stroke-width="2"/>
+  <text x="96" y="170" font-family="Arial,sans-serif" font-size="22" letter-spacing="5" fill="#06B6D4">INFINITLE NETWORK · INDEPENDENT UAE LAB-GROWN DIAMONDS GUIDE</text>
+  <text x="96" y="290" font-family="Georgia,serif" font-size="78" font-weight="600" fill="#FFFFFF">Synth.ae</text>
+  <text x="96" y="370" font-family="Arial,sans-serif" font-size="30" fill="#CFFAFE">Buyer's Guide, Vetted UAE Jewellers &amp; DMCC Market Regulation</text>
+  <text x="96" y="510" font-family="Arial,sans-serif" font-size="22" fill="#94A3B8">English &amp; Arabic · Verified Sources Only · synth.ae</text>
+</svg>
