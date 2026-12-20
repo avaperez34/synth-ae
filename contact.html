@@ -40,7 +40,7 @@
   </div>
 </header>
 <main>
-<section class="hero"><div class="container"><div class="breadcrumb"><a href="index.html">Home</a> / Contact</div><p class="eyebrow">Editorial Desk</p><h1>Contact Synth.ae</h1><p class="hero-lead">Suggest a verified UAE lab-grown diamond jeweller, request a factual correction, or share a regulatory update with the Synth.ae editorial team.</p></div></section><section class="section"><div class="container"><form class="contact-form" id="inf-contact-form"><input type="hidden" name="_subject" value="Synth.ae editorial inquiry"><input type="hidden" name="_template" value="table"><input type="hidden" name="site" value="synth.ae"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><label>Your name<input type="text" name="name" required></label><label>Your email<input type="email" name="email" required></label><label>Topic<select name="topic"><option value="correction">Listing correction</option><option value="submission">Suggest a UAE jeweller</option><option value="editorial">Editorial / general inquiry</option></select></label><label>Message (include official website or source URL if proposing a change)<textarea name="message" required></textarea></label><button type="submit" class="inf-contact-btn">Send message</button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></form></div></section>
+<section class="hero"><div class="container"><div class="breadcrumb"><a href="index.html">Home</a> / Contact</div><p class="eyebrow">Editorial Desk</p><h1>Contact Synth.ae</h1><p class="hero-lead">Suggest a verified UAE lab-grown diamond jeweller, request a factual correction, or share a regulatory update with the Synth.ae editorial team.</p></div></section><section class="section"><div class="container"><form class="contact-form" id="inf-contact-form"><input type="hidden" name="access_key" value="cd554eef-a021-4449-85c1-b8b4f5ebd660"><input type="hidden" name="from_name" value="Synth.ae Editorial Team"><input type="hidden" name="subject" value="New message via synth.ae"><input type="hidden" name="site" value="synth.ae"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off"><label>Your name<input type="text" name="name" required></label><label>Your email<input type="email" name="email" required></label><label>Topic<select name="topic"><option value="correction">Listing correction</option><option value="submission">Suggest a UAE jeweller</option><option value="editorial">Editorial / general inquiry</option></select></label><label>Message (include official website or source URL if proposing a change)<textarea name="message" required></textarea></label><button type="submit" class="inf-contact-btn">Send message</button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></form></div></section>
 </main>
 <footer class="site-footer">
   <div class="container">
@@ -73,9 +73,10 @@
     btn.disabled=true;
     st.textContent=isAr?"جارٍ الإرسال...":"Sending...";
     var fd=new FormData(f);
-    fetch("https://formsubmit.co/ajax/4473c1bc1128b8ed6e45355e2a83ff1a",{method:"POST",headers:{"Accept":"application/json"},body:fd})
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Accept":"application/json"},body:fd})
       .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
-      .then(function(){
+      .then(function(d){
+        if(!d||!d.success)throw new Error("Send failed");
         st.textContent=isAr?"شكراً لك — تم إرسال رسالتك إلى فريق تحرير Synth.ae.":"Thank you — your message has been sent to the Synth.ae editorial team.";
         f.reset();
       })

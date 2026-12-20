@@ -40,7 +40,7 @@
   </div>
 </header>
 <main>
-<section class="hero"><div class="container"><div class="breadcrumb"><a href="index.html">الرئيسية</a> / اتصل بنا</div><p class="eyebrow">فريق التحرير</p><h1>اتصل بـ Synth.ae</h1><p class="hero-lead">اقترح متجر ألماس مخبري موثّق في الإمارات، أو أرسل طلب تصحيح، أو تواصل مع فريق تحرير Synth.ae.</p></div></section><section class="section"><div class="container"><form class="contact-form" id="inf-contact-form"><input type="hidden" name="_subject" value="Synth.ae editorial inquiry (AR)"><input type="hidden" name="_template" value="table"><input type="hidden" name="site" value="synth.ae"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><label>الاسم<input type="text" name="name" required></label><label>البريد الإلكتروني<input type="email" name="email" required></label><label>الموضوع<select name="topic"><option value="correction">تصحيح بيانات متجر</option><option value="submission">اقتراح متجر إماراتي</option><option value="editorial">استفسار عام</option></select></label><label>الرسالة (يرجى إرفاق الرابط الرسمي أو المصدر عند اقتراح تعديل)<textarea name="message" required></textarea></label><button type="submit" class="inf-contact-btn">إرسال الرسالة</button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></form></div></section>
+<section class="hero"><div class="container"><div class="breadcrumb"><a href="index.html">الرئيسية</a> / اتصل بنا</div><p class="eyebrow">فريق التحرير</p><h1>اتصل بـ Synth.ae</h1><p class="hero-lead">اقترح متجر ألماس مخبري موثّق في الإمارات، أو أرسل طلب تصحيح، أو تواصل مع فريق تحرير Synth.ae.</p></div></section><section class="section"><div class="container"><form class="contact-form" id="inf-contact-form"><input type="hidden" name="access_key" value="cd554eef-a021-4449-85c1-b8b4f5ebd660"><input type="hidden" name="from_name" value="Synth.ae Editorial Team"><input type="hidden" name="subject" value="New message via synth.ae"><input type="hidden" name="site" value="synth.ae"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off"><label>الاسم<input type="text" name="name" required></label><label>البريد الإلكتروني<input type="email" name="email" required></label><label>الموضوع<select name="topic"><option value="correction">تصحيح بيانات متجر</option><option value="submission">اقتراح متجر إماراتي</option><option value="editorial">استفسار عام</option></select></label><label>الرسالة (يرجى إرفاق الرابط الرسمي أو المصدر عند اقتراح تعديل)<textarea name="message" required></textarea></label><button type="submit" class="inf-contact-btn">إرسال الرسالة</button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></form></div></section>
 </main>
 <footer class="site-footer">
   <div class="container">
@@ -73,9 +73,10 @@
     btn.disabled=true;
     st.textContent=isAr?"جارٍ الإرسال...":"Sending...";
     var fd=new FormData(f);
-    fetch("https://formsubmit.co/ajax/4473c1bc1128b8ed6e45355e2a83ff1a",{method:"POST",headers:{"Accept":"application/json"},body:fd})
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Accept":"application/json"},body:fd})
       .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
-      .then(function(){
+      .then(function(d){
+        if(!d||!d.success)throw new Error("Send failed");
         st.textContent=isAr?"شكراً لك — تم إرسال رسالتك إلى فريق تحرير Synth.ae.":"Thank you — your message has been sent to the Synth.ae editorial team.";
         f.reset();
       })
