@@ -304,7 +304,7 @@ def build_head(domain, cfg, lang, depth_root, title, seo_extra):
         f'<link rel="apple-touch-icon" href="https://infinitle.com/assets/img/apple-touch-icon.png">\n'
         f'<link rel="stylesheet" href="https://infinitle.com/assets/css/infinitle-agent-widget.css">\n'
         f'{seo_extra}\n'
-        f'<style>{tokens}{CSS}</style>\n'
+        f'<style>{CSS}\n{tokens}</style>\n'
         f'</head>\n<body>\n'
     )
 
